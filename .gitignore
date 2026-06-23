@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+**/node_modules/
+/.pnp
+.pnp.js
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Testing
+/coverage
+/.nyc_output
+
+# Production
+/build
+/dist
+/.next
+**/.next/
+/out
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# Environment files (ignore actual values, but track examples)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env*.local
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode-test
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+.env*.local
+.cache
+.parcel-cache
+.next
+dist-ssr
+*.local
+
+# Modules
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Nested repository folders / IDE workspace markers
+/CodeBattle/
+/codebattle-frontend/CodeBattle/
+**/.git-backup/

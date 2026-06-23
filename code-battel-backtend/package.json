@@ -1,0 +1,10 @@
+{
+  "name": "code-battle-backend-root",
+  "version": "1.0.0",
+  "description": "Proxy package.json to run backend scripts from root",
+  "scripts": {
+    "dev": "cd backend && npm run dev",
+    "start": "cd backend && npm start",
+    "install": "cd backend && npm install"
+  }
+}
