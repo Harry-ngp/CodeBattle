@@ -105,7 +105,7 @@ Output: [0,1]`}
           {/* Opponent Code */}
           <div className="flex-1 flex flex-col bg-dark-900 rounded-lg border border-dark-700 overflow-hidden">
             <div className="bg-dark-800 border-b border-dark-700 px-4 py-3 font-bold">
-              Opponent's Code
+              Opponent&apos;s Code
             </div>
             <textarea
               value={opponentCode}

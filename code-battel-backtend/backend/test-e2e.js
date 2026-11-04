@@ -6,7 +6,7 @@ async function testMatchFlow() {
   try {
     // 1. Create a match using the service directly (bypassing auth middleware for test)
     console.log('1. Creating a new match...');
-    const testUserId = '00000000-0000-0000-0000-000000000001';
+    const testUserId = '68b871c7-b067-47b3-8c7d-cb8f8892ec34';
     const match = await createNewMatch(testUserId, { difficulty: 'medium', mode: '1v1', maxPlayers: 2 });
     console.log(`✅ Match created successfully! Match ID: ${match.id}`);
     console.log(`✅ Assigned Question ID: ${match.question_id}`);

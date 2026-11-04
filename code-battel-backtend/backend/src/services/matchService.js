@@ -122,6 +122,18 @@ export const getMatchById = async (matchId) => {
     .single();
 
   if (error) throw error;
+
+  if (match && !match.question && match.question_id) {
+    const { data: q } = await supabase
+      .from('questions')
+      .select('*')
+      .eq('id', match.question_id)
+      .single();
+    if (q) {
+      match.question = q;
+    }
+  }
+
   return match;
 };
 

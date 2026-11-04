@@ -19,11 +19,34 @@ export const registerMatchHandlers = (io, socket) => {
       // Restore previously written code from Redis if they disconnected
       const savedCode = await redis.get(`match:${matchId}:code:${actualUserId}`);
 
+      // Let's find the opponent details
+      let opponentDetails = null;
+      if (match.creator_id && match.creator_id !== actualUserId) {
+        opponentDetails = {
+          opponentId: match.creator_id,
+          opponentName: match.creator?.username || ("Player " + match.creator_id.slice(0, 4))
+        };
+      } else if (match.opponent_id && match.opponent_id !== actualUserId) {
+        opponentDetails = {
+          opponentId: match.opponent_id,
+          opponentName: match.opponent?.username || ("Player " + match.opponent_id.slice(0, 4))
+        };
+      }
+
+      if (opponentDetails) {
+        const oppSavedCode = await redis.get(`match:${matchId}:code:${opponentDetails.opponentId}`);
+        opponentDetails.linesOfCode = oppSavedCode ? oppSavedCode.split('\n').length : 0;
+        opponentDetails.status = 'Coding';
+        opponentDetails.testsPassed = 0;
+        opponentDetails.totalTests = 10;
+      }
+
       socket.emit('match:joined', { 
         matchId, 
         timeLimit: 900, 
         problem: problem,
-        restoredCode: savedCode || null
+        restoredCode: savedCode || null,
+        opponent: opponentDetails
       });
 
       // Notify opponent
@@ -44,9 +67,23 @@ export const registerMatchHandlers = (io, socket) => {
       logger.error('Redis error saving code state:', err);
     });
 
-    socket.to(`match:${matchId}`).emit('match:code_update', {
+    const linesOfCode = code ? code.split('\n').length : 0;
+
+    socket.to(`match:${matchId}`).emit('match:progress', {
       userId: actualUserId,
-      code
+      linesOfCode,
+      status: 'Coding'
+    });
+  });
+
+  socket.on('match:progress', ({ matchId, userId, linesOfCode, status, testsPassed, totalTests }) => {
+    const actualUserId = userId || socket.id;
+    socket.to(`match:${matchId}`).emit('match:progress', {
+      userId: actualUserId,
+      linesOfCode,
+      status,
+      testsPassed,
+      totalTests
     });
   });
 

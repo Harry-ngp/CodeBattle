@@ -1,14 +1,21 @@
 import { logger } from '../utils/logger.js';
 import { GoogleGenAI } from '@google/genai';
 
-// Initialize the new Gemini SDK.
-const ai = new GoogleGenAI(process.env.GEMINI_API_KEY ? { apiKey: process.env.GEMINI_API_KEY } : {});
+// Initialize the new Gemini SDK only if API key is available.
+let ai = null;
+try {
+  if (process.env.GEMINI_API_KEY) {
+    ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  }
+} catch (err) {
+  logger.warn('Failed to initialize GoogleGenAI:', err.message);
+}
 
 export const generateCodeFeedback = async ({ sourceCode, language, questionDescription }) => {
   logger.info('Generating AI code feedback using Gemini');
   
-  if (!process.env.GEMINI_API_KEY) {
-    logger.warn('GEMINI_API_KEY is not set. Returning mock AI feedback.');
+  if (!ai) {
+    logger.warn('Gemini AI client not initialized. Returning mock AI feedback.');
     return {
       summary: 'Your code is functional but could be optimized for time complexity.',
       suggestions: ['Avoid nested loops if possible to reduce complexity from O(N^2) to O(N).'],
